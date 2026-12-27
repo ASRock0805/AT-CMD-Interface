@@ -1,3 +1,12 @@
+"""AT command interface for serial modem communication.
+
+Provides a Tkinter graphical interface and a serial transport layer for
+sending AT commands to a modem over a UART serial port, enumerating
+available COM ports, and displaying device responses. The default baud
+rate is 115200 with a one-second read timeout, as defined in
+``SerialCommunicator``.
+"""
+
 import subprocess
 import tkinter as tk
 from tkinter import ttk, scrolledtext, messagebox
@@ -196,6 +205,7 @@ class ATCommandInterface:
         Retrieves device information (DSN and Battery Level) using ADB in a separate thread.
         """
         def get_info_thread():
+            """Query device information on a worker thread to keep the GUI responsive."""
             try:
                 # Check if a device is connected
                 adb_check = subprocess.run(["adb", "devices"], capture_output=True, text=True)

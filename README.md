@@ -1,54 +1,38 @@
-# AT Command Interface
+# AT-CMD-Interface
 
-This repository contains a Python-based AT command interface application with a graphical user interface (GUI) for sending AT commands to a device over a serial connection. It also includes a batch script to easily launch the application.
+## Overview
 
-## Features
+A desktop utility for sending AT commands to a modem over a UART serial
+port. It enumerates available COM ports, establishes a serial session
+(default 115200 baud, 1 s read timeout), queries device information, and
+displays command responses in a scrollable output pane.
 
-* **GUI for AT Commands:** Provides a user-friendly interface for sending AT commands to a device.
-* **Serial Communication:** Establishes a serial connection with the device.
-* **COM Port Selection:** Allows users to select the desired COM port from a list of available ports.
-* **Device Information:** Displays device information, including serial number (DSN) and battery level (if supported by the device).
-* **Clear Output:** Allows users to clear the output display.
-* **Automatic Centering:** The application window is automatically centered on the screen.
+## System Requirements
 
-## Requirements
+- Python 3.10 or later
+- Tkinter (bundled with standard CPython distributions)
+- pyserial (`pip install pyserial`)
+- A modem or module exposing an AT command interface over UART/USB serial.
+  Electrical characteristics are `[Not specified in source; verify against physical hardware]`.
 
-* **Python 3.x:** Make sure you have Python 3 installed on your system.
-* **Tkinter:** This is usually included with Python installations.
-* **pyserial:** Install this library using `pip install pyserial`.
-* **ADB (Optional):** If you want to retrieve device information like serial number and battery level, you'll need to have ADB (Android Debug Bridge) installed and configured.
+## Installation & Usage
 
-## Usage
+```bash
+pip install pyserial
+python at_cmd_interface.py
+```
 
-1.  **Install dependencies:**
+Select a COM port, connect, then issue AT commands from the input field.
+Device information queries run on a worker thread so the interface
+remains responsive during serial reads.
 
-    ```bash
-    pip install pyserial
-    ```
+## Architecture Summary
 
-2.  **Run the application:**
+Two layers: `SerialCommunicator` (transport: connect, disconnect,
+send/receive) and `ATCommandInterface` (Tkinter presentation and event
+handling). See [docs/DESIGN.md](docs/DESIGN.md) for the interaction
+sequence and design constraints.
 
-    *   Execute the `start_at_interface.bat` batch script. This will check for Python installation and launch the `at_cmd_interface.py` script.
+## License
 
-3.  **Connect to a device:**
-
-    *   Select the appropriate COM port from the dropdown menu.
-    *   Click the **"Connect"** button.
-
-4.  **Send AT commands:**
-
-    *   Type an AT command in the input field (e.g., `ATI` to get device information).
-    *   Click the **"Send"** button.
-    *   The response from the device will be displayed in the output area.
-
-5.  **Clear the output:**
-
-    *   Click the **"Clear Output"** button to clear the output display area.
-
-6.  **Disconnect from the device:**
-
-    *   Click the **"Disconnect"** button to close the serial connection.
-
-## Author
-
-Starke Wang
+MIT License. Copyright (c) 2026 Yi-Xuan (Starke) Wang.
