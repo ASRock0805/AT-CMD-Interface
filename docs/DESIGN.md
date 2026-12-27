@@ -50,3 +50,26 @@ timeout, and the `serial.Serial` handle. No files are written.
 - A single session is supported; concurrent ports are out of scope.
 - Baud rate and framing must match the target device; electrical
   levels are `[Not specified in source; verify against physical hardware]`.
+
+## v2 Web Architecture
+
+```mermaid
+flowchart LR
+  UI["Preact Terminal UI"] --> Transport["SerialTransport Interface"]
+  Transport --> Hardware["WebSerialTransport (navigator.serial)"]
+  Transport --> Mock["MockModemTransport (simulated)"]
+  Hardware --> UART["UART Modem"]
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> Disconnected
+  Disconnected --> Connecting: "requestPort and open"
+  Connecting --> Connected: "streams acquired"
+  Connected --> Disconnected: "reader.cancel, releaseLock, port.close"
+```
+
+The browser sandbox requires a user gesture for port selection and a
+secure context; unsupported browsers degrade to the simulated modem
+without uncaught exceptions. Simulated responses are labeled
+`[SIMULATED MODEM]` and must not be treated as measurements.

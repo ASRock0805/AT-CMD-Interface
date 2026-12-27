@@ -1,5 +1,7 @@
 # AT-CMD-Interface
 
+Live Demo (v2 Web Serial terminal): https://asrock0805.github.io/AT-CMD-Interface/
+
 ## Overview
 
 A desktop utility for sending AT commands to a modem over a UART serial
@@ -36,3 +38,14 @@ sequence and design constraints.
 ## License
 
 MIT License. Copyright (c) 2026 Yi-Xuan (Starke) Wang.
+
+## v1 vs. v2
+
+| Aspect | v1 (Python Desktop) | v2 (Web) |
+|---|---|---|
+| Runtime | Python, pyserial, tkinter | Browser, Web Serial API |
+| Install | Local Python environment | Zero install, static page |
+| Hardware-free testing | Not available | Built-in simulated modem |
+| Browser support | Desktop OS | Chromium for hardware; any browser for demo |
+
+Build the web terminal with `cd web && npm install --legacy-peer-deps && npm run build`.
