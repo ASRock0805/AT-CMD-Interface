@@ -51,7 +51,7 @@ timeout, and the `serial.Serial` handle. No files are written.
 - Baud rate and framing must match the target device; electrical
   levels are `[Not specified in source; verify against physical hardware]`.
 
-## v2 Web Architecture
+## Web Terminal Web Architecture
 
 ```mermaid
 flowchart LR

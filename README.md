@@ -1,6 +1,6 @@
 # AT-CMD-Interface
 
-Live Demo (v2 Web Serial terminal): https://asrock0805.github.io/AT-CMD-Interface/
+Live Demo (Web Terminal): https://asrock0805.github.io/AT-CMD-Interface/
 
 ## Overview
 
@@ -39,9 +39,9 @@ sequence and design constraints.
 
 MIT License. Copyright (c) 2026 Yi-Xuan (Starke) Wang.
 
-## v1 vs. v2
+## Python GUI vs. Web Terminal
 
-| Aspect | v1 (Python Desktop) | v2 (Web) |
+| Aspect | Python GUI | Web Terminal |
 |---|---|---|
 | Runtime | Python, pyserial, tkinter | Browser, Web Serial API |
 | Install | Local Python environment | Zero install, static page |
