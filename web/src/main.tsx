@@ -152,10 +152,11 @@ function App() {
             <div key={`${e.time}-${e.text}`}>[{formatTime(e.time)}] {e.kind} {e.text}</div>
           ))}
         </div>
-        <form class="flex gap-2 my-3" onSubmit={(e) => { e.preventDefault(); void send(command); }}>
+        <form class="flex gap-2 my-3" onSubmit={(e) => { e.preventDefault(); if ((e as unknown as { isComposing?: boolean }).isComposing) return; void send(command); }}>
           <input class="min-h-11 border flex-1 px-2 min-w-0" value={command} placeholder="AT command"
             onInput={(e) => setCommand((e.target as HTMLInputElement).value)}
             onKeyDown={(e) => {
+              if (e.isComposing) return;
               if (e.key === "ArrowUp") {
                 e.preventDefault();
                 historyIndexRef.current = Math.min(historyIndexRef.current + 1, historyRef.current.length - 1);
