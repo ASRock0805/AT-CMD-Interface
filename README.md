@@ -49,3 +49,15 @@ MIT License. Copyright (c) 2026 Yi-Xuan (Starke) Wang.
 | Browser support | Desktop OS | Chromium for hardware; any browser for demo |
 
 Build the web terminal with `cd web && npm install --legacy-peer-deps && npm run build`.
+
+## Web Serial API Compatibility
+
+| Platform | Browser | Behavior |
+|---|---|---|
+| Desktop | Chrome / Edge / Opera | Native Web Serial connection (`WebSerialTransport`) |
+| Desktop | Firefox / Safari | Offline simulation (`MockModemTransport`, labeled `[SIMULATED MODEM]`) |
+| Mobile | iOS / Android browsers | Offline simulation (`MockModemTransport`) |
+
+Web Serial requires a secure context (HTTPS or `localhost`) and a
+user gesture to select the serial port. Unsupported environments
+degrade gracefully to the simulated modem; no hardware is accessed.
